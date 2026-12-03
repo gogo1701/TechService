@@ -11,7 +11,7 @@ namespace TechService.Models
         [ForeignKey("RepairOrder")]
         public int RepairOrderId { get; set; }
 
-        [MaxLength(100)]
+        [MaxLength(500)]
         public string Description { get; set; }
 
         [Column(TypeName = "decimal(10,2)")]

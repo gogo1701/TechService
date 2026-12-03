@@ -30,18 +30,21 @@ namespace TechService.Data
             {
                 new Customer
                 {
-                    Name = "Иван Петров",
-                    Phone = "0898898898"
+                    FullName = "Иван Петров",
+                    Phone = "0898898898",
+                    Email = "ivan.petrov@example.com"
                 },
                 new Customer
                 {
-                    Name = "Мария Георгиева",
-                    Phone = null
+                    FullName = "Мария Георгиева",
+                    Phone = "0888123456",
+                    Email = "maria.georgieva@example.com"
                 },
                 new Customer
                 {
-                    Name = "Николай Димитров",
-                    Phone = null
+                    FullName = "Николай Димитров",
+                    Phone = "0877654321",
+                    Email = null
                 }
             };
 
@@ -174,7 +177,7 @@ namespace TechService.Data
                 new RepairTask
                 {
                     RepairOrder = repairOrders[0],
-                    Description = "Почистване на охлаждането",
+                    Description = "Почистване на охладителната система от натрупан прах, демонтаж и почистване на вентилатора, проверка на въздушния поток и измерване на температурите при продължително натоварване.",
                     Price = 40.00m
                 },
                 new RepairTask

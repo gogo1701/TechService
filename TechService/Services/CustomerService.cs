@@ -24,7 +24,7 @@ namespace TechService.Services
 
         public ICollection<Customer> GetCustomersByName(string name)
         {
-            return _context.Customers.Where(c => c.Name.Contains(name)).ToList();
+            return _context.Customers.Where(c => c.FullName.Contains(name)).ToList();
         }
 
         public Customer CreateCustomer(Customer newCustomer)

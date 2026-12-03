@@ -22,7 +22,7 @@ internal class Program
         var customers = customerService.GetAllCustomers();
         foreach (var customer in customers)
         {
-            Console.WriteLine($"Customer: {customer.Name}, Phone: {customer.Phone}");
+            Console.WriteLine($"Customer: {customer.FullName}, Phone: {customer.Phone}");
             var devices = deviceService.GetDevicesByCustomerId(customer.Id);
             foreach (var device in devices)
             {
@@ -37,7 +37,7 @@ internal class Program
         {
             var device = deviceService.GetDeviceById(repairOrder.DeviceId);
             var customer = customerService.GetCustomerById(device.CustomerId);
-            Console.WriteLine($"Repair Order: {repairOrder.Id}, Customer: {customer.Name}, Device: {device.Brand} {device.Model}, Problem: {repairOrder.ReportedProblem}, Date: {repairOrder.CreatedOn}");
+            Console.WriteLine($"Repair Order: {repairOrder.Id}, Customer: {customer.FullName}, Device: {device.Brand} {device.Model}, Problem: {repairOrder.ReportedProblem}, Date: {repairOrder.CreatedOn}");
         }
 
         Console.WriteLine();
