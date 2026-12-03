@@ -18,7 +18,7 @@ namespace TechService.Models
 
         public DateTime CreatedOn { get; set; } = DateTime.Now;
 
-        public bool IsCompleted { get; set; }
+        public RepairOrderStatus Status { get; set; } = RepairOrderStatus.Received;
 
         public Device Device { get; set; }
 

@@ -37,6 +37,11 @@ namespace TechService.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<RepairOrder>()
+                .Property(ro => ro.Status)
+                .HasConversion<string>()
+                .HasMaxLength(20);
+
+            modelBuilder.Entity<RepairOrder>()
                 .HasMany(ro => ro.RepairTasks)
                 .WithOne(rt => rt.RepairOrder)
                 .HasForeignKey(rt => rt.RepairOrderId);

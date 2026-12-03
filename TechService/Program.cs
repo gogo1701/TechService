@@ -32,7 +32,7 @@ internal class Program
 
         Console.WriteLine();
         Console.WriteLine("--- Unfinished repair orders ---");
-        var repairOrders = repairOrderService.GetRepairOrdersByStatus(false);
+        var repairOrders = repairOrderService.GetUnfinishedRepairOrders();
         foreach (var repairOrder in repairOrders)
         {
             var device = deviceService.GetDeviceById(repairOrder.DeviceId);

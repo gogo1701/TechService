@@ -32,9 +32,11 @@ namespace TechService.Services
             return _context.RepairOrders.Where(ro => ro.Device.CustomerId == customerId).ToList();
         }
 
-        public ICollection<RepairOrder> GetRepairOrdersByStatus(bool isCompleted)
+        public ICollection<RepairOrder> GetUnfinishedRepairOrders()
         {
-            return _context.RepairOrders.Where(ro => ro.IsCompleted == isCompleted).ToList();
+            return _context.RepairOrders
+                .Where(ro => ro.Status == RepairOrderStatus.Received || ro.Status == RepairOrderStatus.InProgress)
+                .ToList();
         }
 
         public RepairOrder CreateRepairOrder(RepairOrder newRepairOrder)
