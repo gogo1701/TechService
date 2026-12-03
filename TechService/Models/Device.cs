@@ -18,7 +18,7 @@ namespace TechService.Models
         public string Model { get; set; }
 
         [MaxLength(50)]
-        public string SerialNumber { get; set; }
+        public string? SerialNumber { get; set; }
 
         [ForeignKey("Customer")]
         public int CustomerId { get; set; }

@@ -66,7 +66,6 @@ namespace TechService.Migrations
                         .HasColumnType("nvarchar(100)");
 
                     b.Property<string>("SerialNumber")
-                        .IsRequired()
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
