@@ -1,8 +1,7 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Text;
 
 namespace TechService.Models
 {
@@ -13,11 +12,16 @@ namespace TechService.Models
 
         [ForeignKey("Device")]
         public int DeviceId { get; set; }
+
         [MaxLength(300)]
         public string ReportedProblem { get; set; }
+
         public DateTime CreatedOn { get; set; } = DateTime.Now;
+
         public bool IsCompleted { get; set; }
+
         public Device Device { get; set; }
+
         public ICollection<RepairTask> RepairTasks { get; set; } = new List<RepairTask>();
     }
 }

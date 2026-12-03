@@ -1,4 +1,4 @@
-﻿using TechService.Models;
+using TechService.Models;
 
 namespace TechService.Data
 {
@@ -22,7 +22,9 @@ namespace TechService.Data
         private void SeedCustomers()
         {
             if (_context.Customers.Any())
+            {
                 return;
+            }
 
             var customers = new List<Customer>
             {
@@ -50,7 +52,9 @@ namespace TechService.Data
         private void SeedDevices()
         {
             if (_context.Devices.Any())
+            {
                 return;
+            }
 
             var customers = _context.Customers.ToList();
 
@@ -100,7 +104,9 @@ namespace TechService.Data
         private void SeedRepairOrders()
         {
             if (_context.RepairOrders.Any())
+            {
                 return;
+            }
 
             var devices = _context.Devices.ToList();
 
@@ -157,7 +163,9 @@ namespace TechService.Data
         private void SeedRepairTasks()
         {
             if (_context.RepairTasks.Any())
+            {
                 return;
+            }
 
             var repairOrders = _context.RepairOrders.ToList();
 

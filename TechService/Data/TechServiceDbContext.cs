@@ -1,7 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using TechService.Models;
-
 
 namespace TechService.Data
 {
@@ -10,6 +9,7 @@ namespace TechService.Data
         public TechServiceDbContext()
         {
         }
+
         public TechServiceDbContext(DbContextOptions<TechServiceDbContext> options) : base(options)
         {
         }
@@ -21,7 +21,7 @@ namespace TechService.Data
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            if (optionsBuilder.IsConfigured == false)
+            if (!optionsBuilder.IsConfigured)
             {
                 var config = new ConfigurationBuilder()
                     .SetBasePath(Environment.CurrentDirectory)
@@ -33,6 +33,7 @@ namespace TechService.Data
                 optionsBuilder.UseSqlServer(connectionString);
             }
         }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<RepairOrder>()

@@ -1,4 +1,4 @@
-﻿using TechService.Data;
+using TechService.Data;
 using TechService.Models;
 using TechService.Services;
 
@@ -16,12 +16,11 @@ internal class Program
         RepairTaskService repairTaskService = new RepairTaskService(context);
         RepairOrderService repairOrderService = new RepairOrderService(context);
 
-
         Console.OutputEncoding = System.Text.Encoding.UTF8;
 
         Console.WriteLine("--- All clients and their devices ---");
         var customers = customerService.GetAllCustomers();
-        foreach(var customer in customers)
+        foreach (var customer in customers)
         {
             Console.WriteLine($"Customer: {customer.Name}, Phone: {customer.Phone}");
             var devices = deviceService.GetDevicesByCustomerId(customer.Id);
@@ -30,7 +29,6 @@ internal class Program
                 Console.WriteLine($" - Device: {device.Brand} {device.Model}, Serial Number: {device.SerialNumber}");
             }
         }
-
 
         Console.WriteLine();
         Console.WriteLine("--- Unfinished repair orders ---");
